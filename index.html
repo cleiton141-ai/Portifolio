@@ -13,7 +13,7 @@
     --ink: #120B1E;
     --ink-soft: #1C1330;
     --paper: #F4F1FA;
-    --muted: #A79FC7;
+    --muted: #BDB6D8;
     --violet: #8B5CF6;
     --pink: #F45B9E;
     --accent: var(--violet);
@@ -56,7 +56,7 @@
 
   a{ color:inherit; text-decoration:none; }
 
-  .container{ max-width:880px; margin:0 auto; padding:0 24px; }
+  .container{ max-width:1000px; margin:0 auto; padding:0 24px; }
 
   /* ---------- Header ---------- */
   header{
@@ -124,6 +124,40 @@
     border:1px solid var(--line);
     padding:6px 12px;
     border-radius:100px;
+  }
+
+
+  /* ---------- Botões (hero e contato) ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:0.95rem;
+    padding:12px 22px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    color:var(--paper);
+    transition:transform .2s, border-color .25s, background .25s, box-shadow .25s;
+  }
+  .btn:hover{ transform:translateY(-2px); border-color:var(--pink); }
+  .btn-primario{
+    background:var(--gradiente);
+    border-color:transparent;
+    color:#fff;
+    box-shadow:0 10px 28px rgba(139,92,246,0.35);
+  }
+  .btn-primario:hover{ border-color:transparent; box-shadow:0 14px 34px rgba(244,91,158,0.4); }
+  .hero .acoes{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .btn:focus-visible, .projeto-links a:focus-visible, nav a:focus-visible{
+    outline:2px solid var(--pink);
+    outline-offset:3px;
   }
 
   /* ---------- Foto + badges ---------- */
@@ -220,7 +254,7 @@
   }
 
   .projeto-stack{
-    font-size:0.78rem;
+    font-size:0.84rem;
     color:var(--muted);
     white-space:nowrap;
   }
@@ -240,17 +274,39 @@
   .projeto-links a{
     font-size:0.88rem;
     font-weight:500;
-    border-bottom:1px solid var(--accent);
-    padding-bottom:1px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:7px 16px;
     color:var(--paper);
-    transition:opacity .25s;
+    transition:border-color .25s, background .25s, transform .2s;
   }
-  .projeto-links a:hover{ opacity:.7; }
+  .projeto-links a:hover{
+    border-color:var(--violet);
+    background:rgba(139,92,246,0.14);
+    transform:translateY(-1px);
+  }
+  .projeto-links a:first-child{ border-color:rgba(139,92,246,0.6); }
   .projeto-links .indisponivel{
     font-size:0.88rem;
     color:var(--muted);
-    border-bottom:1px dashed var(--line);
-    padding-bottom:1px;
+    border:1px dashed var(--line);
+    border-radius:100px;
+    padding:7px 16px;
+  }
+  .selo-no-ar{
+    display:inline-block;
+    margin-left:10px;
+    vertical-align:middle;
+    font-family:var(--font-body);
+    font-size:0.7rem;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#7CE3B0;
+    border:1px solid rgba(124,227,176,0.4);
+    background:rgba(124,227,176,0.1);
+    padding:2px 9px;
+    border-radius:100px;
   }
 
   /* ---------- Sobre ---------- */
@@ -277,25 +333,29 @@
   }
 
   /* ---------- Contato ---------- */
-  .contato-linha{
+  .contato-caixa p{
+    color:var(--muted);
+    max-width:56ch;
+    margin:8px 0 28px;
+  }
+  .contato-botoes{
     display:flex;
     flex-wrap:wrap;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
+    gap:12px;
   }
-  .contato-linha h2{ margin-bottom:0; }
-  .contato-links{ display:flex; gap:24px; }
-  .contato-links a{
-    font-family:var(--font-display);
-    font-weight:500;
-    font-size:0.95rem;
-    color:var(--paper);
+  .contato-redes{
+    margin-top:28px;
+    display:flex;
+    gap:22px;
+    font-size:0.88rem;
+  }
+  .contato-redes a{
+    color:var(--muted);
     border-bottom:1px solid var(--line);
     padding-bottom:2px;
-    transition:border-color .25s, opacity .25s;
+    transition:color .25s, border-color .25s;
   }
-  .contato-links a:hover{ border-color:var(--pink); }
+  .contato-redes a:hover{ color:var(--paper); border-color:var(--pink); }
 
   footer{
     padding:32px 0 40px;
@@ -305,7 +365,7 @@
 
   @media (max-width:640px){
     .sobre-grid{ grid-template-columns:1fr; }
-    .contato-linha{ flex-direction:column; align-items:flex-start; }
+    .btn{ width:100%; justify-content:center; }
     .projeto-topo{ flex-direction:column; align-items:flex-start; }
   }
 
@@ -330,19 +390,23 @@
   <section class="hero" style="border:none; padding-top:56px;">
     <div>
       <h1>Sites que carregam <span class="destaque">a identidade do cliente</span>, não a minha.</h1>
-      <p>Desenvolvedor front-end. Construo e adapto sites em HTML, CSS e JavaScript para negócios reais — cada um com sua própria paleta, seu próprio tom, seu próprio jeito de vender. Em busca da minha primeira vaga como dev júnior.</p>
+      <p>Desenvolvedor front-end júnior. Construo e adapto sites em HTML, CSS e JavaScript para negócios reais — cada um com sua própria paleta, seu próprio tom, seu próprio jeito de vender. Em busca da minha primeira vaga como dev júnior.</p>
       <div class="tags">
         <span>HTML5</span>
         <span>CSS3</span>
         <span>JavaScript</span>
+        <span>React (em estudo)</span>
         <span>Sites responsivos</span>
-        <span>Identidade de marca</span>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-primario" href="#projetos">Ver projetos</a>
+        <a class="btn" href="assets/curriculo-cleiton-lima-pereira.pdf" download>Baixar currículo</a>
       </div>
     </div>
     <div class="hero-foto">
       <div class="anel"></div>
       <img src="assets/foto-cleiton.jpg" alt="Foto de Cleiton Lima Pereira">
-      <span class="badge badge-1">6 projetos entregues</span>
+      <span class="badge badge-1">6 projetos</span>
       <span class="badge badge-2">5 setores atendidos</span>
     </div>
   </section>
@@ -352,11 +416,26 @@
     <p class="lede">Sites desenvolvidos para clientes de diferentes segmentos, do zero ou adaptando templates para a marca de cada um.</p>
 
     <div class="projeto">
+      <div class="swatch" style="background:#DE539F;"></div>
+      <div class="projeto-info">
+        <div class="projeto-topo">
+          <h3>Use Simonia <span class="selo-no-ar">No ar</span></h3>
+          <span class="projeto-stack">7 páginas · Paleta da marca</span>
+        </div>
+        <p>Site para boutique de moda com página institucional e seis páginas de categoria (vestidos, blusas, calças, saias, acessórios, promoções), com paleta derivada da cor da marca.</p>
+        <div class="projeto-links">
+          <a href="https://usesimonia.com.br" target="_blank" rel="noopener noreferrer">Ver site</a>
+          <a href="https://github.com/cleiton141-ai/Use-Simonia" target="_blank" rel="noopener noreferrer">Código</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="projeto">
       <div class="swatch" style="background:#4C9A6B;"></div>
       <div class="projeto-info">
         <div class="projeto-topo">
           <h3>Bella Massa</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
+          <span class="projeto-stack">JavaScript · Carrinho · WhatsApp</span>
         </div>
         <p>Landing page para pizzaria/cantina com carrinho de compras dinâmico: calcula subtotal, regras de frete grátis por valor e gera o pedido pronto para finalizar no WhatsApp.</p>
         <div class="projeto-links">
@@ -372,7 +451,7 @@
       <div class="projeto-info">
         <div class="projeto-topo">
           <h3>Marcenaria Oliveira</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
+          <span class="projeto-stack">Galeria · Lightbox · Filtros</span>
         </div>
         <p>Site institucional para marcenaria de móveis planejados, com página de galeria dedicada: filtros por categoria, lightbox com navegação por teclado e formas orgânicas recortadas nas fotos.</p>
         <div class="projeto-links">
@@ -384,27 +463,11 @@
     </div>
 
     <div class="projeto">
-      <div class="swatch" style="background:#DE539F;"></div>
-      <div class="projeto-info">
-        <div class="projeto-topo">
-          <h3>Use Simonia</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
-        </div>
-        <p>Site para boutique de moda com página institucional e seis páginas de categoria (vestidos, blusas, calças, saias, acessórios, promoções), com paleta derivada da cor da marca.</p>
-        <div class="projeto-links">
-          <a href="https://usesimonia.com.br" target="_blank" rel="noopener noreferrer">Ver site</a>
-          <!-- Adicione o link do repositório quando estiver pronto para mostrar o código -->
-          <a href="https://github.com/cleiton141-ai/Use-Simonia" target="_blank" rel="noopener noreferrer">Código</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="projeto">
       <div class="swatch" style="background:#9CAF88;"></div>
       <div class="projeto-info">
         <div class="projeto-topo">
           <h3>Melhore</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
+          <span class="projeto-stack">Google Maps · WhatsApp</span>
         </div>
         <p>Landing page para consultório médico multiprofissional, com galeria de fotos, localização integrada ao Google Maps e agendamento direto via WhatsApp.</p>
         <div class="projeto-links">
@@ -419,7 +482,7 @@
       <div class="projeto-info">
         <div class="projeto-topo">
           <h3>Clínica Dentária</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
+          <span class="projeto-stack">Abas de fotos · Contato</span>
         </div>
         <p>Site para clínica odontológica com H1 de impacto, seção sobre a história da clínica, abas organizando fotos e seção de contacto.</p>
         <div class="projeto-links">
@@ -434,7 +497,7 @@
       <div class="projeto-info">
         <div class="projeto-topo">
           <h3>Compila</h3>
-          <span class="projeto-stack">HTML · CSS · JavaScript</span>
+          <span class="projeto-stack">Geração de PDF · Parallax</span>
         </div>
         <p>Site institucional para escola de programação, com estética de editor de código: abas de arquivo, numeração de linhas e uma página de currículo que gera um PDF real a partir dos dados preenchidos.</p>
         <div class="projeto-links">
@@ -450,6 +513,7 @@
     <div class="sobre-grid">
       <div>
         <p>Trabalho adaptando e combinando templates de HTML, CSS e JavaScript para negócios reais — sempre prestando atenção na identidade de cada marca: cores, tipografia, tom de voz.</p>
+        <p>Antes da programação, passei mais de 14 anos em atendimento e operação. Isso me ensinou a ouvir o cliente, cumprir prazo e cuidar dos detalhes — o que levo para cada interface que construo.</p>
         <p>Gosto de deixar o código comentado e pronto para o próprio cliente (ou eu, no futuro) adicionar conteúdo sem precisar mexer na estrutura.</p>
       </div>
       <div class="stack-lista">
@@ -459,14 +523,21 @@
         <span>Git &amp; GitHub</span>
         <span>Design responsivo</span>
         <span>Animações CSS</span>
+        <span>React (em estudo)</span>
       </div>
     </div>
   </section>
 
   <section id="contato">
-    <div class="contato-linha">
-      <h2>Contato</h2>
-      <div class="contato-links">
+    <div class="contato-caixa">
+      <h2>Vamos conversar?</h2>
+      <p>Estou buscando minha primeira vaga como desenvolvedor front-end júnior (remoto, ou presencial/híbrido em Goiânia e região). Também faço sites para pequenos negócios.</p>
+      <div class="contato-botoes">
+        <a class="btn btn-primario" href="https://wa.me/5562991165891?text=Ol%C3%A1%2C%20Cleiton!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn" href="mailto:limapereirac36@gmail.com">E-mail</a>
+        <a class="btn" href="assets/curriculo-cleiton-lima-pereira.pdf" download>Baixar currículo</a>
+      </div>
+      <div class="contato-redes">
         <a href="https://github.com/cleiton141-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/cleitonlimapereira" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
